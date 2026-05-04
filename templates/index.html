@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>Crop Recommendation 🌾</h2>
+            <form method="post">
+                <div class="input-group">
+                    <label for="Nitrogen">Nitrogen:</label>
+                    <input type="text" id="Nitrogen" name="Nitrogen" value="{{ form_data.get('Nitrogen', '') }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="Phosphorus">Phosphorus:</label>
+                    <input type="text" id="Phosphorus" name="Phosphorus" value="{{ form_data.get('Phosphorus', '') }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="Potassium">Potassium:</label>
+                    <input type="text" id="Potassium" name="Potassium" value="{{ form_data.get('Potassium', '') }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="Temperature">Temperature (°C):</label>
+                    <input type="text" id="Temperature" name="Temperature" value="{{ form_data.get('Temperature', '') }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="Humidity">Humidity (%):</label>
+                    <input type="text" id="Humidity" name="Humidity" value="{{ form_data.get('Humidity', '') }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="pH">pH:</label>
+                    <input type="text" id="pH" name="pH" value="{{ form_data.get('pH', '') }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="Rainfall">Rainfall (mm):</label>
+                    <input type="text" id="Rainfall" name="Rainfall" value="{{ form_data.get('Rainfall', '') }}" required>
+                </div>
+
+                <button type="submit">Predict</button>
+            </form>
+
+            {% if prediction %}
+                <div class="result">
+                    <h3>🌱 Recommended Crop: {{ prediction }}</h3>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
